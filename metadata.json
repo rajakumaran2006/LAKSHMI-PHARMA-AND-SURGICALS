@@ -1,0 +1,6 @@
+{
+  "name": "MediHeal",
+  "description": "E-commerce landing page for an online pharmacy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
