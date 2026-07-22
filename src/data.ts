@@ -1,102 +1,224 @@
 export const categories = [
-  { id: 1, name: "Personal Care", image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=300&auto=format&fit=crop" },
-  { id: 2, name: "Diabetic Care", image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=300&auto=format&fit=crop" },
-  { id: 3, name: "Supplement", image: "https://images.unsplash.com/photo-1550572017-edb799988a80?q=80&w=300&auto=format&fit=crop" },
-  { id: 4, name: "Devices", image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=300&auto=format&fit=crop" },
-  { id: 5, name: "Baby Care", image: "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?q=80&w=300&auto=format&fit=crop" },
-  { id: 6, name: "Hair Care", image: "https://images.unsplash.com/photo-1526947425960-945c6e72858f?q=80&w=300&auto=format&fit=crop" },
+  { id: 1, name: "Health Monitoring", image: "/images/blood_pressure_monitor.png" },
+  { id: 2, name: "Mobility Equipment", image: "/images/wheelchair.png" },
+  { id: 3, name: "Patient Care", image: "/images/hospital_bed.png" },
+  { id: 4, name: "First Aid", image: "/images/first_aid_kit.png" },
 ];
 
 export const products = [
+  // Health Monitoring
   {
     id: 1,
-    title: "Alvedon ForteÂ® Bottle tablets 500 mg",
-    price: "$ 13.00 USD",
-    pieces: "25 pieces",
-    save: "$5",
-    image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=300&auto=format&fit=crop"
+    title: "Digital Thermometer",
+    price: "₹ 250.00",
+    pieces: "1 Unit",
+    save: "₹ 50.00",
+    category: "Health Monitoring",
+    image: "/images/digital_thermometer.png"
   },
   {
     id: 2,
-    title: "GlucoLeader Enhance Blue Test Strip",
-    price: "$ 15.00 USD",
-    pieces: "1 pieces",
-    save: "$5",
-    image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=300&auto=format&fit=crop"
+    title: "Blood Pressure Monitor",
+    price: "₹ 1,850.00",
+    pieces: "1 Unit",
+    save: "₹ 300.00",
+    category: "Health Monitoring",
+    image: "/images/blood_pressure_monitor.png"
   },
   {
     id: 3,
-    title: "Advanced ferity support for Fertility Supplement",
-    price: "$ 16.00 USD",
-    pieces: "1 pieces",
-    image: "https://images.unsplash.com/photo-1550572017-edb799988a80?q=80&w=300&auto=format&fit=crop"
+    title: "Pulse Oximeter",
+    price: "₹ 950.00",
+    pieces: "1 Unit",
+    save: "₹ 150.00",
+    category: "Health Monitoring",
+    image: "/images/pulse_oximeter.png"
   },
   {
     id: 4,
-    title: "prenatal vitamins to baby esse-ntials Kindora",
-    price: "$ 17.00 USD",
-    pieces: "1 pieces",
-    save: "$5",
-    image: "https://images.unsplash.com/photo-1550572017-edb799988a80?q=80&w=300&auto=format&fit=crop"
+    title: "Blood Glucose Monitor",
+    price: "₹ 1,200.00",
+    pieces: "1 Kit",
+    save: "₹ 200.00",
+    category: "Health Monitoring",
+    image: "/images/blood_glucose_monitor.png"
   },
   {
     id: 5,
-    title: "Alvedon ForteÂ® Bottle tablets 500 mg",
-    price: "$ 14.00 USD",
-    pieces: "25 pieces",
-    save: "$5",
-    image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=300&auto=format&fit=crop"
+    title: "Weighing Scale",
+    price: "₹ 850.00",
+    pieces: "1 Unit",
+    save: "₹ 150.00",
+    category: "Health Monitoring",
+    image: "/images/weighing_scale.png"
   },
   {
     id: 6,
-    title: "Alvedon ForteÂ® Bottle tablets 500 mg",
-    price: "$ 15.00 USD",
-    pieces: "25 pieces",
-    image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=300&auto=format&fit=crop"
+    title: "ECG Monitor",
+    price: "₹ 12,500.00",
+    pieces: "1 Unit",
+    save: "₹ 1,500.00",
+    category: "Health Monitoring",
+    image: "/images/ecg_monitor.png"
   },
   {
     id: 7,
-    title: "Omega-3 Fish Oil 1000 mg",
-    price: "$ 17.00 USD",
-    pieces: "25 pieces",
-    image: "https://images.unsplash.com/photo-1550572017-edb799988a80?q=80&w=300&auto=format&fit=crop"
+    title: "Nebulizer",
+    price: "₹ 1,450.00",
+    pieces: "1 Unit",
+    save: "₹ 250.00",
+    category: "Health Monitoring",
+    image: "/images/nebulizer.png"
   },
+
+  // Mobility Equipment
   {
     id: 8,
-    title: "Alvedon ForteÂ® Bottle tablets 500 mg",
-    price: "$ 16.00 USD",
-    pieces: "25 pieces",
-    image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=300&auto=format&fit=crop"
+    title: "Wheelchair",
+    price: "₹ 6,500.00",
+    pieces: "1 Unit",
+    save: "₹ 800.00",
+    category: "Mobility Equipment",
+    image: "/images/wheelchair.png"
   },
   {
     id: 9,
-    title: "Alvedon ForteÂ® Bottle tablets 500 mg",
-    price: "$ 34.00 USD",
-    pieces: "25 pieces",
-    save: "$5",
-    image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=300&auto=format&fit=crop"
+    title: "Walker",
+    price: "₹ 1,250.00",
+    pieces: "1 Unit",
+    save: "₹ 200.00",
+    category: "Mobility Equipment",
+    image: "/images/walker.png"
   },
   {
     id: 10,
-    title: "Alvedon ForteÂ® Bottle tablets 500 mg",
-    price: "$ 11.00 USD",
-    pieces: "25 pieces",
-    image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=300&auto=format&fit=crop"
+    title: "Crutches",
+    price: "₹ 750.00",
+    pieces: "1 Pair",
+    save: "₹ 100.00",
+    category: "Mobility Equipment",
+    image: "/images/crutches.png"
   },
   {
     id: 11,
-    title: "Loratadine Â® Bottle tablets 500 mg",
-    price: "$ 13.00 USD",
-    pieces: "25 pieces",
-    save: "$5",
-    image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=300&auto=format&fit=crop"
+    title: "Walking Stick",
+    price: "₹ 450.00",
+    pieces: "1 Unit",
+    save: "₹ 50.00",
+    category: "Mobility Equipment",
+    image: "/images/walking_stick.png"
   },
+
+  // Patient Care
   {
     id: 12,
-    title: "Fertility Supplement Bottle tablets 300 mg",
-    price: "$ 12.00 USD",
-    pieces: "25 pieces",
-    image: "https://images.unsplash.com/photo-1550572017-edb799988a80?q=80&w=300&auto=format&fit=crop"
+    title: "Hospital Bed",
+    price: "₹ 24,500.00",
+    pieces: "1 Unit",
+    save: "₹ 2,500.00",
+    category: "Patient Care",
+    image: "/images/hospital_bed.png"
+  },
+  {
+    id: 13,
+    title: "Oxygen Concentrator",
+    price: "₹ 38,000.00",
+    pieces: "1 Unit",
+    save: "₹ 4,000.00",
+    category: "Patient Care",
+    image: "/images/oxygen_concentrator.png"
+  },
+  {
+    id: 14,
+    title: "Oxygen Cylinder",
+    price: "₹ 6,200.00",
+    pieces: "1 Unit (10L)",
+    save: "₹ 800.00",
+    category: "Patient Care",
+    image: "/images/oxygen_cylinder.png"
+  },
+  {
+    id: 15,
+    title: "Adult Diapers",
+    price: "₹ 480.00",
+    pieces: "10 Pieces",
+    save: "₹ 80.00",
+    category: "Patient Care",
+    image: "/images/adult_diapers.png"
+  },
+  {
+    id: 16,
+    title: "Patient Lift",
+    price: "₹ 18,500.00",
+    pieces: "1 Unit",
+    save: "₹ 1,500.00",
+    category: "Patient Care",
+    image: "/images/patient_lift.png"
+  },
+  {
+    id: 17,
+    title: "Bedside Commode",
+    price: "₹ 1,850.00",
+    pieces: "1 Unit",
+    save: "₹ 250.00",
+    category: "Patient Care",
+    image: "/images/bedside_commode.png"
+  },
+
+  // First Aid
+  {
+    id: 18,
+    title: "First Aid Kit",
+    price: "₹ 450.00",
+    pieces: "1 Kit",
+    save: "₹ 50.00",
+    category: "First Aid",
+    image: "/images/first_aid_kit.png"
+  },
+  {
+    id: 19,
+    title: "Bandages",
+    price: "₹ 120.00",
+    pieces: "100 Pieces",
+    save: "₹ 20.00",
+    category: "First Aid",
+    image: "/images/bandages.png"
+  },
+  {
+    id: 20,
+    title: "Sterile Gauze",
+    price: "₹ 95.00",
+    pieces: "10 Pads",
+    save: "₹ 15.00",
+    category: "First Aid",
+    image: "/images/sterile_gauze.png"
+  },
+  {
+    id: 21,
+    title: "Medical Gloves",
+    price: "₹ 350.00",
+    pieces: "100 Pieces",
+    save: "₹ 50.00",
+    category: "First Aid",
+    image: "/images/medical_gloves.png"
+  },
+  {
+    id: 22,
+    title: "Face Mask",
+    price: "₹ 150.00",
+    pieces: "50 Pieces",
+    save: "₹ 30.00",
+    category: "First Aid",
+    image: "/images/face_mask.png"
+  },
+  {
+    id: 23,
+    title: "Hand Sanitizer",
+    price: "₹ 220.00",
+    pieces: "500 ml",
+    save: "₹ 30.00",
+    category: "First Aid",
+    image: "/images/hand_sanitizer.png"
   }
 ];
 
@@ -109,7 +231,7 @@ export const testimonials = [
     content: "The consultation was seamless and the support team was super helpful. My prescription was approved.",
     author: "Neha P.",
     status: "Verified Purchase",
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&auto=format&fit=crop"
+    image: "/images/customer_neha.png"
   },
   {
     id: 2,
@@ -119,6 +241,6 @@ export const testimonials = [
     content: "Fast delivery and top-quality product. The packaging was neat, and the results exceeded my expectations.",
     author: "Rahul D.",
     status: "Verified Purchase",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop"
+    image: "/images/customer_rahul.png"
   }
 ];

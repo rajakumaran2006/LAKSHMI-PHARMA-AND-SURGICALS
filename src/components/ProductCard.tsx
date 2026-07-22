@@ -1,7 +1,7 @@
 import { Heart } from "lucide-react";
 import { Link } from "react-router-dom";
 
-export const ProductCard = ({ product }: { product: any }) => (
+export const ProductCard = ({ product }: { product: any; key?: any }) => (
   <Link to={`/product/${product.id}`} className="block border border-gray-100 rounded-3xl p-5 relative group hover:shadow-xl hover:border-gray-200 transition-all bg-white flex flex-col h-full">
     {product.save && (
       <div className="absolute top-5 left-5 bg-brand-yellow text-brand-green text-[10px] uppercase tracking-wider font-extrabold px-3 py-1 rounded-full z-10 shadow-sm">
@@ -27,7 +27,7 @@ export const ProductCard = ({ product }: { product: any }) => (
           <div>
             {product.save && (
               <p className="text-xs text-gray-400 line-through mb-0.5">
-                $ {(parseFloat(product.price.replace(/[^0-9.]/g, '')) + parseFloat(product.save.replace(/[^0-9.]/g, ''))).toFixed(2)} USD
+                ₹ {(parseFloat(product.price.replace(/[^0-9.]/g, '')) + parseFloat(product.save.replace(/[^0-9.]/g, ''))).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </p>
             )}
             <p className="font-black text-gray-900 text-lg">{product.price}</p>

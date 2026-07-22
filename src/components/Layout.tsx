@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import {
   ChevronDown,
   Search,
@@ -30,55 +31,109 @@ export const GreenCross = () => (
 );
 
 export const Layout = ({ children }: { children: React.ReactNode }) => {
+  const navigate = useNavigate();
+  const [searchValue, setSearchValue] = useState("");
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchValue.trim()) {
+      navigate(`/products?search=${encodeURIComponent(searchValue.trim())}`);
+    } else {
+      navigate("/products");
+    }
+  };
+
   return (
     <div className="min-h-screen font-sans bg-white flex flex-col">
       {/* Navigation */}
       <div className="px-6 py-4 fixed top-0 w-full z-50">
-        <nav className="bg-white rounded-full px-6 py-3 flex items-center justify-between shadow-[0_4px_20px_rgba(0,0,0,0.08)] max-w-7xl mx-auto border border-gray-100">
-          <Link to="/" className="flex items-center gap-2">
+        <nav className="bg-white/90 backdrop-blur-md rounded-full px-6 py-3.5 flex items-center justify-between shadow-[0_8px_30px_rgba(0,0,0,0.06)] max-w-7xl mx-auto border border-gray-100">
+          {/* Left Logo */}
+          <Link to="/" className="flex items-center gap-2 shrink-0">
             <GreenCross />
-            <span className="text-xl font-bold text-gray-900 tracking-tight">MediHeal</span>
+            <span className="text-xl font-bold text-gray-900  uppercase tracking-tight">Lakshmi Pharma</span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-1 text-sm font-medium text-gray-700 cursor-pointer">
-            All Categories <ChevronDown size={16} className="text-gray-400" />
-          </div>
-
-          <div className="hidden lg:flex flex-1 max-w-xl mx-8 relative">
-            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
-              <Search size={18} />
+          {/* Center Navigation Links with hover-pill capsule style */}
+          <div className="hidden md:flex items-center gap-1 bg-gray-50/70 border border-gray-100/50 p-1 rounded-full">
+            <Link to="/" className="text-xs font-semibold text-gray-700 hover:text-brand-green hover:bg-white px-4 py-2 rounded-full transition-all">
+              Home
+            </Link>
+            <Link to="/products" className="text-xs font-semibold text-gray-700 hover:text-brand-green hover:bg-white px-4 py-2 rounded-full transition-all">
+              Products
+            </Link>
+            <div className="relative group">
+              <button className="flex items-center gap-1 text-xs font-semibold text-gray-700 hover:text-brand-green hover:bg-white px-4 py-2 rounded-full transition-all cursor-pointer">
+                Categories <ChevronDown size={12} className="text-gray-400 group-hover:rotate-180 transition-transform duration-300" />
+              </button>
+              {/* Dropdown Menu */}
+              <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-52 bg-white border border-gray-100 rounded-3xl shadow-xl py-2.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                <Link to="/products?category=Health%20Monitoring" className="block px-5 py-2.5 text-xs text-gray-700 hover:bg-brand-green/5 hover:text-brand-green font-semibold transition-colors">
+                  Health Monitoring
+                </Link>
+                <Link to="/products?category=Mobility%20Equipment" className="block px-5 py-2.5 text-xs text-gray-700 hover:bg-brand-green/5 hover:text-brand-green font-semibold transition-colors">
+                  Mobility Equipment
+                </Link>
+                <Link to="/products?category=Patient%20Care" className="block px-5 py-2.5 text-xs text-gray-700 hover:bg-brand-green/5 hover:text-brand-green font-semibold transition-colors">
+                  Patient Care
+                </Link>
+                <Link to="/products?category=First%20Aid" className="block px-5 py-2.5 text-xs text-gray-700 hover:bg-brand-green/5 hover:text-brand-green font-semibold transition-colors">
+                  First Aid
+                </Link>
+              </div>
             </div>
-            <input
-              type="text"
-              placeholder="Search for medicines, health products"
-              className="w-full bg-gray-50 border border-gray-200 rounded-full py-2.5 pl-12 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green/20 focus:border-brand-green transition-all"
-            />
           </div>
 
-          <div className="flex items-center gap-6">
-            <div className="hidden md:flex items-center gap-2">
-              <MapPin size={18} className="text-gray-400" />
-              <div className="text-xs">
-                <p className="text-gray-500 mb-0.5">Select location</p>
-                <p className="font-semibold text-gray-900 flex items-center gap-1">
-                  Dhaka City <ChevronDown size={14} className="text-gray-400" />
+          {/* Right Actions */}
+          <div className="flex items-center gap-4">
+            {/* Search Input */}
+            <form onSubmit={handleSearchSubmit} className="hidden lg:flex w-48 relative">
+              <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400">
+                <Search size={14} />
+              </div>
+              <input
+                type="text"
+                placeholder="Search products..."
+                value={searchValue}
+                onChange={(e) => setSearchValue(e.target.value)}
+                className="w-full bg-gray-50 border border-gray-150 rounded-full py-2 pl-9 pr-3 text-[11px] focus:outline-none focus:ring-2 focus:ring-brand-green/20 focus:border-brand-green transition-all"
+              />
+            </form>
+
+            {/* Location Select */}
+            <div className="hidden xl:flex items-center gap-1.5 text-gray-700">
+              <MapPin size={16} className="text-gray-400" />
+              <div className="text-[10px] leading-tight">
+                <p className="text-gray-400 font-medium">Location</p>
+                <p className="font-bold text-gray-800 flex items-center gap-0.5">
+                  Chidambaram <ChevronDown size={10} className="text-gray-400" />
                 </p>
               </div>
             </div>
 
-            <div className="relative p-2 cursor-pointer">
-              <ShoppingCart size={24} className="text-gray-700" />
-              <span className="absolute top-0 right-0 bg-brand-green text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+            {/* Shopping Cart */}
+            <Link to="/products" className="relative p-2 bg-gray-50 hover:bg-gray-100 rounded-full transition-colors">
+              <ShoppingCart size={18} className="text-gray-700" />
+              <span className="absolute -top-1.5 -right-1.5 bg-brand-green text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center border-2 border-white">
                 0
               </span>
-            </div>
+            </Link>
 
-            <button className="hidden sm:flex items-center gap-2 bg-brand-green text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-[#084d38] transition-colors">
-              Upload Prescription
-              <div className="bg-brand-yellow text-brand-green rounded-full p-1">
-                <Upload size={14} />
-              </div>
-            </button>
+            {/* CTA Buttons */}
+            <div className="flex items-center gap-2">
+              <button 
+                onClick={() => navigate("/products")}
+                className="hidden sm:inline-flex bg-brand-green text-white px-5 py-2.5 rounded-2xl text-[11px] font-bold hover:bg-[#084d38] active:scale-[0.98] transition-all shadow-sm"
+              >
+                Upload Prescription
+              </button>
+              <a 
+                href="#footer"
+                className="hidden sm:inline-flex border border-gray-200 text-gray-700 px-5 py-2.5 rounded-2xl text-[11px] font-bold hover:bg-gray-50 active:scale-[0.98] transition-all"
+              >
+                Contact Us
+              </a>
+            </div>
           </div>
         </nav>
       </div>
@@ -93,7 +148,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
           <div>
             <div className="flex items-center gap-2 mb-6">
               <GreenCross />
-              <span className="text-xl font-bold text-gray-900 tracking-tight">MediHeal</span>
+              <span className="text-xl font-bold text-gray-900 tracking-tight">Lakshmi Pharma</span>
             </div>
             <p className="text-gray-600 mb-6 leading-relaxed">
               Your trusted online pharmacy for every need. Order medicines, consult doctors online, and get doorstep delivery within 24 hours.
@@ -110,7 +165,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
             <h4 className="font-bold text-gray-900 mb-6">Quick Links</h4>
             <ul className="space-y-4 text-gray-600">
               <li><a href="#" className="hover:text-brand-green transition-colors">About Us</a></li>
-              <li><a href="#" className="hover:text-brand-green transition-colors">Shop Products</a></li>
+              <li><Link to="/products" className="hover:text-brand-green transition-colors">Shop Products</Link></li>
               <li><a href="#" className="hover:text-brand-green transition-colors">Upload Prescription</a></li>
               <li><a href="#" className="hover:text-brand-green transition-colors">FAQ</a></li>
             </ul>
@@ -139,14 +194,14 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
               </li>
               <li className="flex items-center gap-3">
                 <Mail size={20} className="text-brand-green shrink-0" />
-                <span>support@mediheal.com</span>
+                <span>support@lakshmipharma.com</span>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="max-w-7xl mx-auto border-t border-gray-200 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-500">
-          <p>© {new Date().getFullYear()} MediHeal Pharmacy. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Lakshmi Pharma & Surgicals. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <a href="#" className="hover:text-brand-green transition-colors">Privacy</a>
             <a href="#" className="hover:text-brand-green transition-colors">Terms</a>

@@ -24,7 +24,7 @@ export const ProductDetails = () => {
   const relatedProducts = products.filter(p => p.id !== product.id).slice(0, 4);
 
   const numericPrice = parseFloat(product.price.replace(/[^0-9.]/g, ''));
-  const totalPrice = (numericPrice * quantity).toFixed(2);
+  const totalPrice = (numericPrice * quantity).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   return (
     <div className="pt-32 pb-16">
@@ -34,7 +34,9 @@ export const ProductDetails = () => {
         <nav className="flex items-center gap-2 text-sm text-gray-500 mb-8">
           <Link to="/" className="hover:text-brand-green transition-colors">Home</Link>
           <ChevronRight size={16} />
-          <Link to="/" className="hover:text-brand-green transition-colors">Pharmacy</Link>
+          <Link to="/products" className="hover:text-brand-green transition-colors">Products</Link>
+          <ChevronRight size={16} />
+          <Link to={`/products?category=${encodeURIComponent(product.category)}`} className="hover:text-brand-green transition-colors">{product.category}</Link>
           <ChevronRight size={16} />
           <span className="text-gray-900 font-medium truncate max-w-[200px] sm:max-w-none">{product.title}</span>
         </nav>
@@ -97,7 +99,7 @@ export const ProductDetails = () => {
                 <span className="text-4xl font-bold text-gray-900">{product.price}</span>
                 {product.save && (
                   <span className="text-xl text-gray-400 line-through mb-1">
-                    $ {(parseFloat(product.price.replace(/[^0-9.]/g, '')) + 5).toFixed(2)} USD
+                    ₹ {(parseFloat(product.price.replace(/[^0-9.]/g, '')) + parseFloat(product.save.replace(/[^0-9.]/g, ''))).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </span>
                 )}
               </div>
@@ -127,7 +129,7 @@ export const ProductDetails = () => {
                 }}
                 className="w-full bg-brand-yellow text-gray-900 font-bold text-lg rounded-full py-4 hover:bg-[#cbe022] active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-sm"
               >
-                Add to Cart <span className="font-normal text-sm opacity-80 border-l border-gray-900/20 pl-2 ml-2">${totalPrice}</span>
+                Add to Cart <span className="font-normal text-sm opacity-80 border-l border-gray-900/20 pl-2 ml-2">₹{totalPrice}</span>
               </button>
               <button 
                 onClick={() => {
@@ -149,7 +151,7 @@ export const ProductDetails = () => {
               </div>
               <div className="flex text-gray-600">
                 <span className="w-32 font-medium text-gray-900">Category:</span>
-                <span className="text-brand-green cursor-pointer hover:underline">Pharmacy</span>
+                <Link to={`/products?category=${encodeURIComponent(product.category)}`} className="text-brand-green cursor-pointer hover:underline">{product.category}</Link>
               </div>
             </div>
           </div>
@@ -193,7 +195,7 @@ export const ProductDetails = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="flex border-b border-gray-200 pb-4">
                     <span className="w-1/3 font-medium text-gray-900">Brand</span>
-                    <span>MediHeal Pharma</span>
+                    <span>Lakshmi Pharma</span>
                   </div>
                   <div className="flex border-b border-gray-200 pb-4">
                     <span className="w-1/3 font-medium text-gray-900">Form</span>
