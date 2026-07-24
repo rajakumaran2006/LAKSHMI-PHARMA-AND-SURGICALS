@@ -7,3 +7,7 @@
   --color-brand-yellow: #dcf328;
   --color-brand-gray: #f7f9f8;
 }
+
+@utility bg-stripes {
+  background-image: repeating-linear-gradient(45deg, #f3f4f6, #f3f4f6 8px, #e5e7eb 8px, #e5e7eb 16px);
+}

@@ -62,6 +62,10 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
             <Link to="/products" className="text-xs font-semibold text-gray-700 hover:text-brand-green hover:bg-white px-4 py-2 rounded-full transition-all">
               Products
             </Link>
+            <Link to="/pitch" className="text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-100 px-4 py-2 rounded-full transition-all flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+              Pitch Deck
+            </Link>
             <div className="relative group">
               <button className="flex items-center gap-1 text-xs font-semibold text-gray-700 hover:text-brand-green hover:bg-white px-4 py-2 rounded-full transition-all cursor-pointer">
                 Categories <ChevronDown size={12} className="text-gray-400 group-hover:rotate-180 transition-transform duration-300" />
@@ -151,7 +155,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
               <span className="text-xl font-bold text-gray-900 tracking-tight">Lakshmi Pharma</span>
             </div>
             <p className="text-gray-600 mb-6 leading-relaxed">
-              Your trusted online pharmacy for every need. Order medicines, consult doctors online, and get doorstep delivery within 24 hours.
+              Your trusted online store for medical equipment and surgical supplies. Consult doctors online and get doorstep delivery.
             </p>
             <div className="flex items-center gap-4 text-gray-400">
               <a href="#" className="hover:text-brand-green transition-colors"><Facebook size={20} /></a>
@@ -166,8 +170,9 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
             <ul className="space-y-4 text-gray-600">
               <li><a href="#" className="hover:text-brand-green transition-colors">About Us</a></li>
               <li><Link to="/products" className="hover:text-brand-green transition-colors">Shop Products</Link></li>
+              <li><Link to="/pitch" className="hover:text-brand-green transition-colors">Pitch Presentation</Link></li>
               <li><a href="#" className="hover:text-brand-green transition-colors">Upload Prescription</a></li>
-              <li><a href="#" className="hover:text-brand-green transition-colors">FAQ</a></li>
+              <li><a href="#" className="hover:text-brand-green transition-colors font-medium">FAQ</a></li>
             </ul>
           </div>
 

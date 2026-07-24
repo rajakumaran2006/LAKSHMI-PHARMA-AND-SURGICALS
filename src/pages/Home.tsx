@@ -18,10 +18,10 @@ export const Home = () => {
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center relative z-10">
           <div className="text-white">
             <h1 className="text-5xl lg:text-6xl font-bold leading-[1.1] mb-6">
-              Your Trusted<br />Online Pharmacy<br />for Every Need
+              Your Trusted<br />Online Store for<br />Medical Equipment
             </h1>
             <p className="text-emerald-100 text-lg mb-10 max-w-md leading-relaxed">
-              Order medicines, consult doctors online, and get doorstep delivery within 24 hours.
+              Order medical equipment, clinic supplies, consult clinicians online, and get doorstep delivery.
             </p>
             <div className="flex flex-wrap gap-4 mb-8">
               <button className="bg-brand-yellow text-gray-900 px-8 py-3.5 rounded-full font-bold hover:bg-[#cbe022] hover:scale-[1.02] active:scale-[0.98] transition-all shadow-sm">
